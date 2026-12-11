@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silicon Chai</title>
+<meta name="claude:search" content="Silicon Chai is a clean, minimal technology blog covering the latest advancements in AI, chips, security, space and gadgets. Readers browse a front page of posts, filter by topic, search, and open full articles. It looks like a calm journal or magazine with a serif headline face and one ultramarine accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, witty journal; tech news steeped, not stewed
+   IDEA: a printed weekly tech journal's front page
+   PICTURE: a chai glass whose steam rises as circuit traces
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8, cool grey; Spectral + Inter
+   LAYOUT: masthead, lead story beside picture, topic row, post grid, reader view */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5f6470,#9ea3b5);--line:light-dark(#e3e5ea,#23263a);--acc:light-dark(#1d2bd8,#8b95ff);--soft:light-dark(#f3f4f8,#151729)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.brand{font-family:Spectral,serif;font-size:28px;font-weight:600;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.brand span{color:var(--acc)}
+.tag{color:var(--mute);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{padding:10px 12px;color:var(--ink);text-decoration:none;font-size:15px;border-radius:8px}
+.nav a:hover{background:var(--soft)}
+</style>
+<header class="mast"><div class="wrap">
+  <div><a class="brand" href="#">Silicon <span>Chai</span></a><div class="tag">Tech news, steeped daily. No milk, two sugars of wit.</div></div>
+  <nav class="nav"><a href="#">Latest</a><a href="#topics">Topics</a><a href="#about">About</a><a href="#subscribe">Subscribe</a></nav>
+</div></header>
+
+<main id="home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.kick{color:var(--acc);font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:10px 0 14px}
+.hero p{font-size:17px;color:var(--mute);max-width:60ch;margin:0 0 20px}
+.meta{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--acc);color:#fff;border:0;text-decoration:none;font-weight:600;cursor:pointer}
+:root[data-theme=dark] .btn{color:#0d0e18}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0d0e18}}
+.art{aspect-ratio:1/1;max-height:440px;width:100%;background:var(--soft);border-radius:20px;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.trace{stroke-dasharray:260;stroke-dashoffset:260;animation:rise 3.2s ease-out forwards}
+@keyframes rise{to{stroke-dashoffset:0}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.art{max-height:300px;aspect-ratio:4/3}}
+</style>
+<section class="wrap hero" id="lead"></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-block:1px solid var(--line);padding-block:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{min-height:44px;width:min(280px,100%);padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 36px;padding-block:12px 48px}
+.card{padding:24px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.card h3{font-size:23px;margin:6px 0 8px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card:hover h3 a{color:var(--acc)}
+.card p{margin:0 0 10px;color:var(--mute);font-size:15.5px}
+.cat{font-size:13px;font-weight:600;color:var(--acc)}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--mute)}
+</style>
+<section class="wrap" id="topics">
+  <div class="bar"><div class="chips" id="chips" role="toolbar" aria-label="Filter by topic"></div>
+  <input class="search" id="q" type="search" placeholder="Search posts" aria-label="Search posts"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.band{background:var(--soft);padding:clamp(28px,4vw,56px) 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.band h2{font-size:32px;margin-bottom:10px}
+.band p{color:var(--mute);margin:0 0 14px;max-width:60ch}
+form{display:flex;flex-wrap:wrap;gap:8px}
+form input{flex:1 1 220px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:16px}
+#msg{font-size:14px;color:var(--acc);min-height:1.4em;margin-top:8px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap two">
+  <div id="about"><h2>About the blog</h2><p>Silicon Chai filters the week's firehose of tech news into a few strong cups: AI, chips, security, space and the gadgets in your pocket. Every post links to its source, and prices for Indian readers come in rupees.</p><p class="meta">Rupee figures are approximate, at about ₹88 to the US dollar.</p></div>
+  <div id="subscribe"><h2>Get the Sunday brew</h2><p>One email a week. Unsubscribe whenever the caffeine wears off.</p>
+  <form id="sub"><input type="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn" type="submit">Subscribe</button></form><div id="msg" role="status"></div></div>
+</div></section>
+</main>
+
+<style>
+.reader{display:none;max-width:720px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+.reader h1{font-size:clamp(32px,5vw,46px);margin:10px 0 14px}
+.reader .dek{font-family:Spectral,serif;font-size:21px;font-style:italic;color:var(--mute);margin:0 0 18px}
+.reader p.b{font-size:17px;margin:0 0 18px}
+.back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;font-weight:500}
+.src{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;font-size:15px;color:var(--mute)}
+.next{margin-top:32px;padding:20px;background:var(--soft);border-radius:14px}
+.next a{font-family:Spectral,serif;font-size:21px;text-decoration:none}
+body.reading #home{display:none}body.reading .reader{display:block}
+</style>
+<article class="reader" id="reader"></article>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+</style>
+<footer><div class="wrap"><span>© 2026 Silicon Chai. Brewed in India.</span><span>Summaries written for this blog from the linked reporting, December 2026.</span></div></footer>
+
+<script>
+{
+const posts=[
+{id:"year-in-tech-2026",cat:"Industry",date:"10 Dec 2026",read:5,title:"2026 in ten stories: the year tech folded, floated and fell over",
+dek:"A foldable iPhone, a record IPO and a PC market squeezed by AI's appetite for memory.",
+body:["If 2026 had a theme, it was AI showing up in places nobody budgeted for, including the price tag on your next laptop. TechRepublic's year-end roundup picks ten stories that changed what people buy, build and regulate.",
+"Apple finally joined the folding-phone club: the iPhone Duo was unveiled on 9 September and went on sale on 23 October. Better late than creased.",
+"SpaceX listed on Nasdaq in June, and the offering closed with roughly $85.7 billion raised (around ₹7.5 lakh crore). Talks about merging with Tesla ended on 7 December without a deal.",
+"Meanwhile Gartner's preliminary numbers showed global PC shipments in the third quarter down 22.4% year on year, blamed on rising component costs as AI data centres hoovered up memory and storage.",
+"The rest of the list reads like a reliability report card: a Microsoft 365 outage that knocked Outlook offline, an FAA ground stop triggered by a telecom failure, and Jensen Huang leaving Nvidia and being reinstated within the same month."],
+src:["TechRepublic","https://www.techrepublic.com/article/news-biggest-tech-stories-2026/"]},
+{id:"patch-tuesday-1329",cat:"Security",date:"8 Dec 2026",read:3,title:"Patch Tuesday goes patch-everything: Microsoft fixes 1,329 flaws",
+dek:"December's update is enormous, and an AI model helped find one of the worst bugs.",
+body:["Microsoft's December Patch Tuesday addresses a staggering 1,329 vulnerabilities, according to the release covered on Techmeme. Among them is a critical remote-code-execution bug in the .NET Framework.",
+"The twist: security firm Searchlight Cyber reportedly found that .NET flaw using OpenAI's Daybreak models. AI-assisted bug hunting has moved from conference demo to patch notes.",
+"What to do: let Windows Update finish before your weekend plans do. If you manage servers, prioritise anything exposing .NET applications to the internet."],
+src:["Techmeme, 8 Dec 2026","https://techmeme.com/261208/p52"]},
+{id:"bitcoin-post-quantum",cat:"Security",date:"8 Dec 2026",read:3,title:"Bitcoin starts quantum-proofing before the quantum shows up",
+dek:"Developers propose a new output type built to survive future quantum computers.",
+body:["Bitcoin developers have proposed a post-quantum output type, a way to lock coins with signatures that a sufficiently powerful quantum computer could not forge. The proposal has backing from the Bitcoin Security Consortium.",
+"The timing follows an NSA warning about quantum threats to today's cryptography. Nobody can break Bitcoin's signatures with a quantum machine yet, but migrating a global network takes years, so the work starts early.",
+"For holders, nothing changes today. Think of it as fitting the lock before the burglar finishes his degree."],
+src:["Techmeme, 8 Dec 2026","https://techmeme.com/261208/p52"]},
+{id:"anthropic-crypto-policy",cat:"AI",date:"8 Dec 2026",read:2,title:"Anthropic draws a line around cryptography-breaking research",
+dek:"An updated usage policy bars using Claude to invent new ways to crack widely used encryption.",
+body:["Anthropic has updated its Usage Policy to prohibit using Claude to develop new methods for breaking widely used cryptography.",
+"The company expects the expanded safeguards to touch fewer than 0.006% of Opus sessions, which suggests the target is a narrow slice of activity rather than everyday security work.",
+"It lands the same week as the Bitcoin post-quantum proposal, a neat reminder that the encryption under the internet is getting attention from every direction."],
+src:["Techmeme, 8 Dec 2026","https://techmeme.com/261208/p52"]},
+{id:"nyt-sues-spacex-ai",cat:"AI",date:"8 Dec 2026",read:2,title:"The New York Times takes SpaceX's AI unit to court over Grok",
+dek:"Another publisher, another lawsuit about what AI models were trained on.",
+body:["The New York Times has sued SpaceXSI, the AI unit of SpaceX, alleging its news articles were used without permission to develop and deploy the generative AI behind Grok.",
+"It is the latest in a series of legal challenges the Times has brought over the use of its journalism to train AI systems. The outcome could shape what licensing deals for AI training data end up costing."],
+src:["Techmeme, 8 Dec 2026","https://techmeme.com/261208/p52"]},
+{id:"microsoft-ai-laws-2027",cat:"Policy",date:"8 Dec 2026",read:3,title:"Microsoft asks Congress for AI rules, preferably before mid-2027",
+dek:"Brad Smith's wish list includes a power to halt model releases and know-your-customer checks for cloud users.",
+body:["Microsoft president Brad Smith is urging the US Congress to pass AI legislation in the first half of 2027.",
+"The proposals go further than many expected from a big tech firm: government authority to pause the release of a model, and KYC requirements for cloud customers, the same identity checks banks run on account holders.",
+"Expect debate on whether such rules protect the public or mainly raise the drawbridge for incumbents who can afford compliance."],
+src:["Techmeme, 8 Dec 2026","https://techmeme.com/261208/p52"]},
+{id:"spacex-fuel-cells-starbase",cat:"Space",date:"30 Nov 2026",read:2,title:"SpaceX plugs a supercomputer into 4.3 GW of fuel cells",
+dek:"Rockets need power. Apparently so does the AI next door.",
+body:["A filing reported by Bloomberg shows SpaceX plans to use Bloom Energy's natural-gas fuel cells to deploy about 4.3 gigawatts of capacity, powering a super-compute facility at Starbase, Texas.",
+"For scale, that is several large power plants' worth of electricity dedicated to computing. The AI race is increasingly a race for electrons, and companies are building their own supply rather than waiting on the grid."],
+src:["Techmeme, 30 Nov 2026","https://www.techmeme.com/river"]},
+{id:"nvidia-board-shakeup",cat:"Chips",date:"30 Nov 2026",read:3,title:"Nvidia's CEO is back; now its board may not be",
+dek:"After Jensen Huang's exit and return, the chipmaker weighs sweeping board changes.",
+body:["In November Jensen Huang resigned as Nvidia's president, CEO and board member, with CFO Colette Kress stepping in as interim chief. On 23 November the board unanimously reinstated him in all three roles, though its investigation into reports of foreign intelligence targeting him continues.",
+"Semafor now reports Nvidia is considering sweeping changes to its board, either expanding it or replacing current members, after criticism of how the episode was handled.",
+"Separately, the US Justice Department unsealed charges against three defendants accused of diverting Nvidia-powered servers to China through a company called Megaspeed. Chips, it turns out, are the new contraband."],
+src:["TechRepublic and Techmeme","https://www.techrepublic.com/article/news-biggest-tech-stories-2026/"]},
+{id:"memory-squeeze",cat:"Chips",date:"12 Oct 2026",read:3,title:"The memory squeeze: why your next laptop costs more",
+dek:"AI servers are eating the RAM, and PC buyers are paying the bill.",
+body:["Gartner's preliminary figures put worldwide PC shipments in Q3 2026 down 22.4% from a year earlier, citing rising component costs.",
+"Micron reported that AI-driven demand for memory and storage was running ahead of supply. When data centres bid for the same chips that go into laptops, laptops lose.",
+"Buying advice for India: if a machine you want is in stock at a fair price, there is little reason to wait for the festive-sale magic to return. It may be a while before RAM gets cheap again."],
+src:["TechRepublic","https://www.techrepublic.com/article/news-biggest-tech-stories-2026/"]},
+{id:"india-ai-dpi",cat:"India",date:"3 Dec 2026",read:2,title:"India pitches its digital rails as AI's on-ramp",
+dek:"External Affairs Minister S Jaishankar calls for spreading AI through digital public infrastructure.",
+body:["EAM S Jaishankar has called for wider diffusion of AI through India's digital public infrastructure, the same stack of identity, payments and data rails behind Aadhaar and UPI.",
+"The pitch is that shared public platforms can bring AI services to far more people than app-by-app rollouts, and that India's model could travel to other countries building their own rails."],
+src:["India Observers","https://indiaobservers.com/category/bd-technology/"]}
+];
+const cats=["All",...new Set(posts.map(p=>p.cat))];
+let cat="All",q="";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lead=posts[0];
+document.getElementById("lead").innerHTML=`<div><div class="kick">Lead story · ${esc(lead.cat)}</div><h1>${esc(lead.title)}</h1><p>${esc(lead.dek)}</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="btn" href="#${lead.id}">Read the story</a><span class="meta">${lead.date} · ${lead.read} min read</span></div></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient><linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#8a5226"/></linearGradient></defs>
+<ellipse cx="200" cy="352" rx="120" ry="14" fill="currentColor" opacity=".08"/>
+<g fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path class="trace" d="M170 200V150l-20-20V70"/><path class="trace" style="animation-delay:.3s" d="M200 200V110l20-20V50"/><path class="trace" style="animation-delay:.6s" d="M230 200V160l25-25V95"/></g>
+<g fill="var(--acc)"><circle cx="150" cy="66" r="7"/><circle cx="220" cy="46" r="7"/><circle cx="255" cy="91" r="7"/></g>
+<path d="M128 200h144l-14 146a10 10 0 0 1-10 9H152a10 10 0 0 1-10-9z" fill="url(#tea)"/>
+<path d="M128 200h144l-3 30H131z" fill="#e9c9a0"/>
+<path d="M120 190h160l-16 166H136z" fill="url(#gl)" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+<g stroke="currentColor" stroke-opacity=".12" stroke-width="2">${[0,1,2,3,4,5].map(i=>`<line x1="${143+i*23}" y1="196" x2="${151+i*20}" y2="350"/>`).join("")}</g>
+</svg></div>`;
+const chips=document.getElementById("chips"),grid=document.getElementById("grid");
+function drawChips(){chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function drawGrid(){
+  const t=q.toLowerCase();
+  const list=posts.slice(1).filter(p=>(cat==="All"||p.cat===cat)&&(!t||(p.title+" "+p.dek+" "+p.body.join(" ")).toLowerCase().includes(t)));
+  grid.innerHTML=list.length?list.map(p=>`<div class="card" data-id="${p.id}"><div class="cat">${esc(p.cat)}</div><h3><a href="#${p.id}">${esc(p.title)}</a></h3><p>${esc(p.dek)}</p><div class="meta">${p.date} · ${p.read} min read</div></div>`).join(""):`<div class="empty">Nothing brewing for that search. Try another word or topic.</div>`;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();drawGrid()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value;drawGrid()});
+grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(c&&!e.target.closest("a"))location.hash=c.dataset.id});
+const reader=document.getElementById("reader");
+function route(){
+  const id=location.hash.slice(1),i=posts.findIndex(p=>p.id===id);
+  if(i<0){document.body.classList.remove("reading");if(["about","subscribe","topics","lead"].includes(id))document.getElementById(id)?.scrollIntoView();return}
+  const p=posts[i],n=posts[(i+1)%posts.length];
+  reader.innerHTML=`<a class="back" href="#">← All posts</a><div class="cat" style="margin-top:12px">${esc(p.cat)}</div><h1>${esc(p.title)}</h1><p class="dek">${esc(p.dek)}</p><div class="meta" style="margin-bottom:24px">${p.date} · ${p.read} min read</div>${p.body.map(b=>`<p class="b">${esc(b)}</p>`).join("")}<div class="src">Source: <a href="${esc(p.src[1])}" target="_blank" rel="noopener">${esc(p.src[0])}</a></div><div class="next"><div class="meta">Next cup</div><a href="#${n.id}">${esc(n.title)}</a></div>`;
+  document.body.classList.add("reading");window.scrollTo(0,0);
+}
+document.getElementById("sub").addEventListener("submit",e=>{e.preventDefault();document.getElementById("msg").textContent="Noted. This is a demo blog, so no email will actually be sent.";e.target.reset()});
+drawChips();drawGrid();route();addEventListener("hashchange",route);
+}
+</script>
+</body>
+</html>
