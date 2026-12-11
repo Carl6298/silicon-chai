@@ -1,0 +1,8 @@
+name = "silicon-chai-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "silicon-chai"
+database_id = "REPLACE_AFTER_d1_create"

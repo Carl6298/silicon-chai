@@ -1,0 +1,11 @@
+{
+  "name": "silicon-chai-api",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute silicon-chai --remote --file=schema.sql",
+    "db:list": "wrangler d1 execute silicon-chai --remote --command \"SELECT email, created_at FROM subscribers ORDER BY id DESC\""
+  },
+  "devDependencies": { "wrangler": "^4" }
+}
